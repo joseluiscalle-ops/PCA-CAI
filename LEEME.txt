@@ -1,0 +1,22 @@
+PAQUETE PCA 3D  ->  sube el CONTENIDO de esta carpeta a un repositorio
+======================================================================
+
+Archivos:
+  index.html        Pagina principal (3 opciones: AR en tu espacio,
+                    AR sobre el grafico, y 3D interactivo).
+  place.html        AR "en tu espacio" (nativa del movil: fluida, colores).
+  ar.html           AR "sobre el grafico impreso" (apuntar con la camara).
+  pca_3d.html       3D interactivo (gira/zoom con los dedos, sin camara).
+  models/           Modelo 3D: .glb (Android/web) y .usdz (iPhone).
+  targets.mind      Huella del marcador para "apuntar al grafico".
+  marcador.png      IMPRIME esto si vas a usar "apuntar al grafico"
+                    (es lo que reconoce la camara). No hace falta para la
+                    AR "en tu espacio".
+  poster.png        Imagen de carga.
+
+Subir: entra en la carpeta, selecciona TODO (incl. la carpeta models) y
+arrastralo a GitHub (NO subas la carpeta "pca" entera).
+
+Tras publicar, genera el QR del poster apuntando a la URL de tu index:
+  python scripts/qr_poster.py "https://TU_USUARIO.github.io/REPO_PCA/" ^
+         "PCA 3D + Realidad Aumentada" "Escanea con el movil" pca_qr.png

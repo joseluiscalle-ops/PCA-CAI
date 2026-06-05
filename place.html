@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PCA 3D · Espectros IMSS · 3D</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root{--A:#2E9E5B;--B:#E8842B;--C:#2E6FB7;--ink:#1d2530}
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+
+  body{background:#f7f9fc}
+  header{padding:12px 16px;background:#fff;border-bottom:1px solid #e7edf5}
+  header b{font-size:1.05rem}
+  .tgbar{display:flex;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #eef2f8}
+  .tg{border:1px solid #cdddf2;border-radius:999px;padding:7px 15px;font-weight:600;background:#eef3fb;color:#34507a}
+  .tg[data-active]{background:#2E6FB7;color:#fff;border-color:#2E6FB7}
+  model-viewer{width:100vw;height:74vh;background:#fbfdff}
+  .arbtn{background:#2E6FB7;color:#fff;border:none;border-radius:12px;padding:13px 20px;
+    font-size:1rem;font-weight:700;box-shadow:0 6px 16px rgba(46,111,183,.35)}
+  .bar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;
+    padding:12px calc(12px + env(safe-area-inset-bottom))} a.back{color:#2E6FB7;text-decoration:none;font-weight:600}
+</style></head><body>
+<header><b>PCA 3D · Espectros IMSS</b></header>
+
+<model-viewer src="models/pca3d_scores.glb" ios-src="models/pca3d_scores.usdz" poster="poster.png"
+  alt="PCA 3D · Espectros IMSS" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500"
+  shadow-intensity="0.9" environment-image="neutral" exposure="1.0">
+  <button slot="ar-button" class="arbtn">📲 Ver en tu espacio (AR)</button>
+</model-viewer>
+<div class="bar"><a class="back" href="ar.html">← Volver a apuntar al gráfico</a></div>
+<script></script>
+</body></html>

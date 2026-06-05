@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PCA 3D · Espectros IMSS · AR</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script>
+  /* Color plano como el grafico estatico: usa los colores por vertice y NO
+     depende de la iluminacion -> se acaban las "bolas negras". */
+  AFRAME.registerComponent('flat-colors', {
+    init: function () {
+      const apply = () => {
+        const root = this.el.getObject3D('mesh');
+        if (!root) return;
+        root.traverse((n) => {
+          if (n.isMesh) {
+            const hasCol = !!(n.geometry && n.geometry.getAttribute('color'));
+            const m = new THREE.MeshBasicMaterial({ vertexColors: hasCol, side: THREE.DoubleSide });
+            if (!hasCol) m.color.set('#9aa3ad');
+            n.material = m; n.material.needsUpdate = true;
+          }
+        });
+      };
+      this.el.addEventListener('model-loaded', apply);
+    }
+  });
+</script>
+<style>
+  :root{--A:#2E9E5B;--B:#E8842B;--C:#2E6FB7;--ink:#1d2530}
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+
+  body{overflow:hidden}
+  #hint{position:fixed;top:0;left:0;right:0;z-index:30;text-align:center;padding:10px 14px;
+    background:rgba(29,37,48,.78);color:#fff;font-size:.95rem} #hint b{color:#7fc0ff}
+  #toggle{position:fixed;top:54px;left:0;right:0;z-index:30;display:flex;gap:8px;justify-content:center}
+  .tg{border:none;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;
+    background:rgba(255,255,255,.85);color:#1d2530;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .tg[data-active]{background:#2E6FB7;color:#fff}
+  #bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:10px;justify-content:center;
+    padding:12px 12px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg,rgba(0,0,0,.45),transparent)}
+  .btn{border:none;border-radius:12px;padding:12px 16px;font-weight:600;color:#fff;text-decoration:none;
+    box-shadow:0 6px 16px rgba(0,0,0,.25)} .b1{background:#2E9E5B} .b2{background:#2E6FB7}
+</style></head><body>
+<div id="hint">Apunta la cámara al <b>gráfico impreso</b> y el modelo 3D aparecerá encima</div>
+
+<a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiScanning: yes; uiError: no; uiLoading: no"
+  color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights: true"
+  vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity mindar-image-target="targetIndex: 0">
+    <a-entity rotation="-90 0 0" scale="3 3 3" position="0 0 0.03">
+      <a-entity id="model" gltf-model="models/pca3d_scores.glb" flat-colors
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear"></a-entity>
+    </a-entity>
+  </a-entity>
+</a-scene>
+<div id="bar">
+  <a class="btn b1" href="pca_3d.html" target="_blank" rel="noopener">📈 Gráfico interactivo</a>
+  <a class="btn b2" href="place.html">🧊 Colócalo en tu mesa</a>
+</div>
+<script>
+  window.addEventListener('load',()=>setTimeout(()=>{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+      document.getElementById('hint').innerHTML='Necesita cámara y URL <b>https</b>. Usa «Colócalo en tu mesa».';
+  },1200));
+</script>
+</body></html>
